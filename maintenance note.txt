@@ -1,0 +1,29 @@
+# DM RESTAURANT - Maintenance Note
+
+Date: April 29, 2026
+Project: DM RESTAURANT Website Development
+
+## 1. Current Project Status
+We have successfully completed the initial development phase of the DM RESTAURANT website. The site is currently stable, fully responsive, and the core functionalities are working perfectly without the need for a backend database. 
+
+## 2. Recent Updates & Fixes
+* **Rebranding Complete:** Successfully rebranded the entire project to "DM RESTAURANT". All UI text, JavaScript variables, session keys, and contact emails have been updated.
+* **Contact Information Updated:** The physical address has been globally updated to: "453 liberty building, udawalawa road, embilipitiya". The contact phone number has been updated to "+94768250426" across all headers, footers, and the contact page.
+* **Currency Conversion:** Successfully migrated all prices from USD ($) to Sri Lankan Rupees (Rs. / LKR). We adjusted the JavaScript rendering logic so that calculations, such as the cart total, remain mathematically accurate.
+* **Image Delivery Fix:** Resolved an issue where the "Truffle Risotto" and "Lobster Bisque" images were failing to load due to dead third-party links. Replaced them with reliable, high-quality Pexels images.
+
+## 3. Maintenance Guidelines (For Future Developers)
+* **Local Storage:** This project relies entirely on the browser's `localStorage` to handle user sessions and the shopping cart. 
+  - Cart Key: `dm_restaurant_cart`
+  - User Accounts Key: `dm_restaurant_users`
+  - Active Login Key: `dm_restaurant_session`
+  If you need to clear the state during testing, simply delete these keys from your browser's Application/Storage tab.
+* **Adding New Menu Items:** To add new food items, you do not need to create new HTML pages. Simply add a new object to the `menuData` array inside `assets/js/data.js`. The `menu.js` and `food-details.html` scripts will automatically generate the UI.
+* **Styling Changes:** All main styling properties (colors, border-radius, fonts) are controlled by CSS variables located at the top of `assets/css/style.css`. Change them there to update the entire site's theme.
+
+## 4. Known Limitations & Next Steps
+* **Checkout Process:** Currently, the cart functions perfectly, but the final "Checkout" payment gateway is not integrated since this is a frontend-only project.
+* **Order Tracking:** The tracking form on the Services page is currently a static UI placeholder.
+
+---
+*Note prepared by the Lead Developer. The codebase is clean, heavily commented, and "humanized" to ensure easy readability for anyone who takes over maintenance.*

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up | DM RESTAURANT</title>
+    <meta name="description" content="Access your DM RESTAURANT account to track orders and save favorites.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(255, 250, 247, 0.9), rgba(255, 250, 247, 0.9)), url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 120px auto 60px;
+            background: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .auth-header {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light-color);
+        }
+
+        .auth-tab.active {
+            background: #fff;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .auth-body {
+            padding: 40px;
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .auth-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px;
+        }
+
+        .auth-message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-msg {
+            color: #2ecc71;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Header -->
+    <header id="header" class="sticky">
+        <div class="container navbar">
+            <a href="index.html" class="logo">DM RESTAURANT<span>.</span></a>
+            <a href="index.html" style="color: var(--text-color); font-weight: 500;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Auth Section -->
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+                <div class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</div>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Login Form -->
+                <form id="form-login" class="auth-form active">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="font-family: 'Playfair Display', serif; color: var(--dark-color);">Welcome Back</h2>
+                        <p style="color: var(--text-color); font-size: 0.9rem;">Enter your credentials to access your account.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                        <span id="login-error" class="error-msg">Invalid email or password</span>
+                    </div>
+
+                    <div style="text-align: right;">
+                        <a href="#" style="font-size: 0.85rem; color: var(--primary-color);">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-btn">Login</button>
+                    <div id="login-success" class="success-msg">Login successful! Redirecting...</div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="form-signup" class="auth-form">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="font-family: 'Playfair Display', serif; color: var(--dark-color);">Create Account</h2>
+                        <p style="color: var(--text-color); font-size: 0.9rem;">Join us for exclusive offers and faster checkout.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required placeholder="••••••••" minlength="6">
+                        <span id="signup-error" class="error-msg">User already exists with this email</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+                    <div id="signup-success" class="success-msg">Account created! Please login.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Tab Switching
+        function switchTab(tab) {
+            document.getElementById('tab-login').classList.remove('active');
+            document.getElementById('tab-signup').classList.remove('active');
+            document.getElementById('form-login').classList.remove('active');
+            document.getElementById('form-signup').classList.remove('active');
+
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            document.getElementById(`form-${tab}`).classList.add('active');
+            
+            // Clear errors
+            document.getElementById('login-error').style.display = 'none';
+            document.getElementById('signup-error').style.display = 'none';
+            document.getElementById('signup-success').style.display = 'none';
+        }
+
+        // Local Storage Auth Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('form-login');
+            const signupForm = document.getElementById('form-signup');
+
+            // Signup Logic
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+
+                let users = JSON.parse(localStorage.getItem('dm_restaurant_users')) || [];
+
+                // Check if user exists
+                const userExists = users.some(u => u.email === email);
+                if (userExists) {
+                    document.getElementById('signup-error').style.display = 'block';
+                    return;
+                }
+
+                // Register user
+                users.push({ name, email, password });
+                localStorage.setItem('dm_restaurant_users', JSON.stringify(users));
+
+                // Show success, clear form, switch to login
+                document.getElementById('signup-error').style.display = 'none';
+                document.getElementById('signup-success').style.display = 'block';
+                signupForm.reset();
+                
+                setTimeout(() => {
+                    switchTab('login');
+                }, 1500);
+            });
+
+            // Login Logic
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                let users = JSON.parse(localStorage.getItem('dm_restaurant_users')) || [];
+
+                // Find user
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    // Success
+                    document.getElementById('login-error').style.display = 'none';
+                    document.getElementById('login-success').style.display = 'block';
+                    
+                    // Set active session
+                    localStorage.setItem('dm_restaurant_session', JSON.stringify({ name: user.name, email: user.email }));
+
+                    // Redirect
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    // Fail
+                    document.getElementById('login-error').style.display = 'block';
+                }
+            });
+
+            // Check if already logged in
+            const session = localStorage.getItem('dm_restaurant_session');
+            if (session) {
+                document.querySelector('.auth-body').innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <h2 style="font-family: 'Playfair Display', serif; color: var(--dark-color); margin-bottom: 20px;">You are already logged in</h2>
+                        <button onclick="logout()" class="btn btn-outline">Logout</button>
+                    </div>
+                `;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('dm_restaurant_session');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

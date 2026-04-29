@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | DM RESTAURANT</title>
+    <meta name="description" content="Explore DM RESTAURANT's services including online ordering, catering, and private events.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service-card {
+            background: #fff;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .service-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-img {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.05);
+        }
+
+        .service-content {
+            flex: 1;
+        }
+
+        .service-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .service-features {
+            margin-bottom: 25px;
+        }
+
+        .service-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+        }
+
+        .service-features i {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 900px) {
+            .service-card, .service-card:nth-child(even) {
+                flex-direction: column;
+            }
+            .service-img {
+                width: 100%;
+            }
+        }
+
+        /* Order Tracker Styles */
+        .order-tracker {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .order-tracker h2 {
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .tracker-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .tracker-form input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tracker-form button {
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">DM RESTAURANT<span>.</span></a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="login.html" class="user-icon"><i class="fa-regular fa-user"></i></a>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="background-image: linear-gradient(rgba(43, 45, 66, 0.8), rgba(43, 45, 66, 0.8)), url('https://images.unsplash.com/photo-1414235077428-33898fa2569d?q=80&w=2070&auto=format&fit=crop');">
+        <div>
+            <h1>Our Services</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>/</span> <span>Services</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section-padding" style="padding-top: 0;">
+        <div class="container">
+            
+            <!-- Service 1: Online Ordering -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=2071&auto=format&fit=crop" alt="Online Food Delivery">
+                </div>
+                <div class="service-content">
+                    <h2>Online Ordering & Delivery</h2>
+                    <p>Enjoy DM RESTAURANT's culinary masterpieces from the comfort of your home. Our premium packaging ensures your meal arrives at the perfect temperature, maintaining its exquisite presentation and flavor profile.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Real-time order tracking</li>
+                        <li><i class="fa-solid fa-check"></i> Eco-friendly, temperature-controlled packaging</li>
+                        <li><i class="fa-solid fa-check"></i> Contactless delivery available</li>
+                    </ul>
+                    <a href="menu.html" class="btn btn-primary">Start Order</a>
+                </div>
+            </div>
+
+            <!-- Service 2: Private Events -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=2070&auto=format&fit=crop" alt="Private Dining Room">
+                </div>
+                <div class="service-content">
+                    <h2>Private Events & Dining</h2>
+                    <p>Host your special occasions in our elegant private dining spaces. Whether it's an intimate anniversary dinner, a corporate gathering, or a wedding reception, our team will create a bespoke experience tailored to your needs.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Customized menus by our Executive Chef</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated event coordinator</li>
+                        <li><i class="fa-solid fa-check"></i> State-of-the-art AV equipment available</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Inquire Now</a>
+                </div>
+            </div>
+
+            <!-- Service 3: Catering -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Catering Service">
+                </div>
+                <div class="service-content">
+                    <h2>Gourmet Catering</h2>
+                    <p>Bring the DM RESTAURANT experience to your chosen venue. Our full-service catering provides everything from exquisite canapés to multi-course plated dinners, ensuring your off-site event is as spectacular as dining in our restaurant.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Professional waitstaff and bartenders</li>
+                        <li><i class="fa-solid fa-check"></i> Premium tableware and linens provided</li>
+                        <li><i class="fa-solid fa-check"></i> Menu tasting sessions prior to the event</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Request a Quote</a>
+                </div>
+            </div>
+
+            <!-- Track Order Section -->
+            <div class="order-tracker">
+                <h2>Track Your Online Order</h2>
+                <p style="margin-bottom: 20px;">Enter your order ID below to check the current status of your delivery.</p>
+                <form class="tracker-form" onsubmit="event.preventDefault(); alert('Order tracking feature coming soon!');">
+                    <input type="text" placeholder="e.g., DMR-10294" required>
+                    <button type="submit" class="btn btn-primary">Track Order</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: #fff; margin-bottom: 20px; display: block;">DM RESTAURANT<span>.</span></a>
+                    <p>Experience culinary excellence with every bite. We bring the world's finest flavors directly to your table.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot" style="margin-right: 10px; color: var(--primary-color);"></i> 453 liberty building, udawalawa road, embilipitiya</li>
+                        <li><i class="fa-solid fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> +94768250426</li>
+                        <li><i class="fa-solid fa-envelope" style="margin-right: 10px; color: var(--primary-color);"></i> hello@dmrestaurant.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DM RESTAURANT. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

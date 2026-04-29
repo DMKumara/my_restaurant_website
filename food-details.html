@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Details | DM RESTAURANT</title>
+    <meta name="description" content="View delicious details about our menu items.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: #fff;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: var(--border-radius);
+            object-fit: cover;
+            height: 500px;
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .product-desc {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .ingredients-list {
+            margin-bottom: 30px;
+        }
+
+        .ingredients-list h3 {
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .ingredients-list ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ingredients-list li {
+            background: var(--light-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .action-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--light-color);
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-weight: bold;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+        }
+        
+        .quantity-input:focus {
+            outline: none;
+        }
+
+        .btn-add-large {
+            flex-grow: 1;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Error state */
+        .error-state {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            .product-image {
+                height: 300px;
+            }
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: var(--box-shadow);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="header" class="sticky"> <!-- Always sticky on this page -->
+        <div class="container navbar">
+            <a href="index.html" class="logo">DM RESTAURANT<span>.</span></a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="login.html" class="user-icon"><i class="fa-regular fa-user"></i></a>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="section-padding" style="margin-top: 80px; background-color: #fffaf7; min-height: 80vh;">
+        <div class="container" id="product-render-area">
+            <!-- Content will be injected by JS -->
+            <div style="text-align: center; padding: 50px;">Loading product details...</div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast"><i class="fa-solid fa-check-circle" style="color: #4ecdc4; margin-right: 8px;"></i> Added to cart!</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: #fff; margin-bottom: 20px; display: block;">DM RESTAURANT<span>.</span></a>
+                    <p>Experience culinary excellence with every bite. We bring the world's finest flavors directly to your table.</p>
+                </div>
+                <div class="footer-col">
+                    <p>&copy; 2026 DM RESTAURANT. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const renderArea = document.getElementById('product-render-area');
+
+            if (!productId || isNaN(productId)) {
+                showError("Invalid product ID. Please return to the menu.");
+                return;
+            }
+
+            const product = window.menuData.find(item => item.id === productId);
+
+            if (!product) {
+                showError("Product not found. It may have been removed.");
+                return;
+            }
+
+            renderProduct(product);
+        });
+
+        function showError(message) {
+            const renderArea = document.getElementById('product-render-area');
+            renderArea.innerHTML = `
+                <div class="error-state">
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                    <h2>Oops!</h2>
+                    <p>${message}</p>
+                    <a href="menu.html" class="btn btn-primary" style="margin-top: 20px;">Return to Menu</a>
+                </div>
+            `;
+        }
+
+        function renderProduct(product) {
+            const renderArea = document.getElementById('product-render-area');
+            
+            // Format ingredients
+            const ingredientsHTML = product.ingredients.map(ing => `<li>${ing}</li>`).join('');
+
+            renderArea.innerHTML = `
+                <div class="breadcrumb" style="justify-content: flex-start; margin-bottom: 30px;">
+                    <a href="index.html">Home</a> <span>/</span> <a href="menu.html">Menu</a> <span>/</span> <span style="color: var(--dark-color);">${product.name}</span>
+                </div>
+                
+                <div class="product-container">
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>${product.name}</h1>
+                        <div class="product-price">Rs. ${product.price.toLocaleString()}</div>
+                        
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>${product.calories} Calories</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fa-solid fa-tag"></i>
+                                <span style="text-transform: capitalize;">${product.category}</span>
+                            </div>
+                        </div>
+
+                        <p class="product-desc">${product.description}</p>
+                        
+                        <div class="ingredients-list">
+                            <h3>Main Ingredients</h3>
+                            <ul>
+                                ${ingredientsHTML}
+                            </ul>
+                        </div>
+
+                        <div class="action-container">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="updateQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                                <input type="number" id="qty-input" class="quantity-input" value="1" min="1" max="10" readonly>
+                                <button class="quantity-btn" onclick="updateQty(1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            <button class="btn btn-primary btn-add-large" onclick="addToCartDetailed(${product.id})">
+                                Add to Order - Rs. <span id="total-price">${product.price.toLocaleString()}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Store base price globally for qty updates
+            window.currentProductPrice = product.price;
+        }
+
+        function updateQty(change) {
+            const input = document.getElementById('qty-input');
+            const totalEl = document.getElementById('total-price');
+            let newVal = parseInt(input.value) + change;
+            
+            if (newVal >= 1 && newVal <= 10) {
+                input.value = newVal;
+                // Update button price
+                totalEl.textContent = (window.currentProductPrice * newVal).toLocaleString();
+            }
+        }
+
+        function addToCartDetailed(itemId) {
+            const qty = parseInt(document.getElementById('qty-input').value);
+            const item = window.menuData.find(i => i.id === itemId);
+            if (!item) return;
+
+            let cart = [];
+            const existingCart = localStorage.getItem('dm_restaurant_cart');
+            
+            if (existingCart) {
+                try { cart = JSON.parse(existingCart); } 
+                catch (e) { cart = []; }
+            }
+
+            const existingItemIndex = cart.findIndex(i => i.id === itemId);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += qty;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    image: item.image,
+                    quantity: qty
+                });
+            }
+
+            localStorage.setItem('dm_restaurant_cart', JSON.stringify(cart));
+            
+            if (typeof updateCartCount === 'function') {
+                updateCartCount();
+            }
+            
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.className = 'show';
+            setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
+        }
+    </script>
+</body>
+</html>
